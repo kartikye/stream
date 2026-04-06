@@ -1,4 +1,4 @@
-export type CloneStrategy = "template" | "dump";
+export type CloneStrategy = "template" | "dump" | "create";
 
 export type StreamStatus =
   | "created"
@@ -85,6 +85,7 @@ export interface CliOptions {
   force: boolean;
   emitCd?: boolean;
   newBranch?: boolean;
+  nameOverride?: string;
 }
 
 export interface CreateStreamOptions {
@@ -92,6 +93,7 @@ export interface CreateStreamOptions {
   config: StreamConfig;
   cli: CliOptions;
   postCopy?: (streamPath: string) => Promise<void>;
+  nameOverride?: string;
 }
 
 export interface DbEnv {
